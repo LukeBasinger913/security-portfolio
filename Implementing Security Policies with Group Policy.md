@@ -1,4 +1,4 @@
-# ["Implementing Security Policies with Group Policy"]
+# [Security Policies: "Implementing Security Policies with Group Policy"]
 
 ## Scenario
 Security policies protect sensitive data from unauthorized access, disclosure, modification, and destruction. They support the confidentiality, 
