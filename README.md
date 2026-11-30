@@ -20,3 +20,8 @@ Contact: lukeedwin913basc@gmail.com · https://www.linkedin.com/in/luke-basinger
 | 8 | Hunt the Threat | SIEM operations (Sentinel) | coming, week 8 |
 | 9 | Score the Tenant | Cloud security posture | coming, week 9 |
 | 10 | The Breach (capstone) | Full incident investigation | coming, week 10 |
+
+## College Labs
+| # | Title | Focus | White-up |
+|---|-------|-------|----------|
+| 1 | Security policies | Implement security policy enforcement mechanisms | [11/30/2026]
