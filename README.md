@@ -24,4 +24,4 @@ Contact: lukeedwin913basc@gmail.com · https://www.linkedin.com/in/luke-basinger
 ## College Labs
 | # | Title | Focus | White-up |
 |---|-------|-------|----------|
-| 1 | Security policies | Implement security policy enforcement mechanisms | [11/30/2026]
+| 1 | Security policies | Implementing Security Policies with Group Policy | [11/30/2026]
