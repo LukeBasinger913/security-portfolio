@@ -7,34 +7,34 @@ Someone accessed the Mad Hat Labs tenant within the past 24 hours and moved thro
 Live multi-user Azure training tenant with Reader access, using Microsoft Entra ID App registrations and Enterprise applications.
 
 ## Investigation
-# Objective 1: Initial access through a phished owner
+Objective 1: Initial access through a phished owner
 Carl from accounting was phished through a fake login page. He had been left as an Owner of the Mad-Hat-Legacy-Sync-Service enterprise app by mistake.
 I went to App registrations → All applications, selected Mad-Hat-Legacy-Sync-Service, and opened Branding & properties. The attacker had left metadata there.
 
-# Conclusion: 
+Conclusion: 
 The breach started with a person, not a technical exploit. Ownership that was never removed turned one phished user into control of an application.
 
-# Objective 2: Credential persistence
+Objective 2: Credential persistence
 Carl's Owner rights let the attacker add new credentials directly to the app. In Certificates & secrets, under Client secrets, I found a secret set to expire in 2099. Its description held the second flag.
 
-# Conclusion: 
+Conclusion: 
 That secret was not a normal credential. It was a persistence mechanism. The attacker can sign in as the application without Carl's account, so resetting Carl's password would not remove their access.
 
-# Objective 3: Privilege and lateral movement
+Objective 3: Privilege and lateral movement
 The legacy app's API permissions included reading directory data and reading all users' full profiles. Its Owners list showed Mad-Hat-Labs-App. 
 I opened Mad-Hat-Labs-App from App registrations and found another note from the attacker in its Branding & properties internal notes.
 
-# Conclusion:
+Conclusion:
 The legacy app had broad read access to the directory, and the ownership trail led to a second application the attacker had created.
 
-# Objective 4: A new exposed scope
+Objective 4: A new exposed scope
 A new scope had been added under the legacy app's Expose an API section. I opened the scope, and its User consent display name held the fourth flag.
 
-# Conclusion: 
+Conclusion: 
 The attacker defined their own permission on the app, which prepared it to request access from users.The User consent display name is the text a user sees on the consent prompt. 
 An attacker can word it to look harmless, so a user may approve it without a second thought.
 
-# Objective 5: Reconstructing the token-harvesting setup
+Objective 5: Reconstructing the token-harvesting setup
 Using the rogue app's client ID, its redirect URI, and the exposed scope, the attacker can create sign-in links that harvest tokens. This is a consent phishing attack:
 - A user clicks the link and signs in to the real Microsoft login page, completing MFA normally.
 - The user consents to the rogue app's permissions.
@@ -42,7 +42,7 @@ Using the rogue app's client ID, its redirect URI, and the exposed scope, the at
 - The attacker's backend exchanges that code for access and refresh tokens.
 - Entra ID records the consent as an OAuth2PermissionGrant. The grant stays in place until someone revokes it.
 
-# Conclusion: 
+Conclusion: 
 MFA is not broken. The user passes it, then hands the attacker tokens. The attacker never needs the user's password or MFA, and the consent grant keeps their access in place.
 
 ## What broke / what surprised me
