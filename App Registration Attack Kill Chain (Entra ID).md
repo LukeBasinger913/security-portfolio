@@ -61,13 +61,13 @@ Fix ownership: Remove users who no longer need Owner rights on applications, and
 Restrict consent and secrets: Block users from consenting to unverified apps, require admin consent for sensitive permissions, and enforce short secret lifetimes. Alert when a new credential is added to any app.
 
 ## What I learned
-# Technical:
+Technical:
 App Owners can add credentials to an app, so app ownership carries the app's full permissions.
-# Technical:
+Technical:
 A long-lived client secret is persistence. It survives password resets on the account that was compromised.
-# Technical:
+Technical:
 Consent phishing gets around MFA because the user authenticates legitimately, then grants the attacker tokens through an OAuth2PermissionGrant.
-# What I'd do differently:
+What I'd do differently:
 For any suspicious app, I'd check Owners, Certificates & secrets, and API permissions first. Those three areas show who controls the app, how the attacker keeps access, and what the app can reach.
-# Overall:
+Overall:
 In cloud environments, identity is the perimeter. Leftover permissions can matter as much as a stolen password.
